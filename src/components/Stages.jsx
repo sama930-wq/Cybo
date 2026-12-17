@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { stages } from '../data/stages.js'
 
-const channelIcon = { 'منشور على السوشيال': '◎', 'طلب صلاحية': '⚿', 'مكالمة': '☎', 'إشعار': '✉', 'صفحة ويب': '⌘' }
-const channelsEn = { 'منشور على السوشيال': 'Social post', 'طلب صلاحية': 'Permission request', 'مكالمة': 'Phone call', 'إشعار': 'Notification', 'صفحة ويب': 'Web page' }
+const channelIcon = { 'منشور على السوشيال': '◎', 'فلاشة': '⛁', 'كلمة سر': '✱', 'إيميل': '✉', 'طلب صلاحية': '⚿', 'مكالمة': '☎', 'إشعار': '✉', 'صفحة ويب': '⌘' }
+const channelsEn = { 'منشور على السوشيال': 'Social post', 'فلاشة': 'Flash drive', 'كلمة سر': 'Password', 'إيميل': 'Email', 'طلب صلاحية': 'Permission request', 'مكالمة': 'Phone call', 'إشعار': 'Notification', 'صفحة ويب': 'Web page' }
 
 function Modal({ stage, onClose, onNavigate, lang }) {
   const ref = useRef(null)
@@ -89,7 +89,7 @@ export default function Stages({ lang = 'ar' }) {
         <div className="wrap" style={{ marginBottom: 'clamp(24px,4vw,48px)' }}>
           <div className="section-head" style={{ marginBottom: 0 }}><div>
             <span className="eyebrow reveal">{en ? 'Learning levels' : 'المراحل'}</span>
-            <h2 className="h2 reveal">{en ? <>Five situations, <span className="grad">one choice at a time</span></> : <>خمسة مواقف، <span className="grad">قرار واحد في كل واحد</span></>}</h2>
+            <h2 className="h2 reveal">{en ? <>Eight situations, <span className="grad">one choice at a time</span></> : <>تمن مواقف، <span className="grad">قرار واحد في كل واحد</span></>}</h2>
           </div><p className="lead reveal" style={{ maxWidth: '36ch', fontSize: 15 }}>{en
             ? 'Open a level to see its situation, choices, and lesson. Scenarios use fictional details and are shown here as a preview.'
             : 'دوسوا على أي مرحلة عشان تشوفوا الموقف والاختيارات والسبب. المحتوى هنا معاينة، وكل البيانات في المواقف خيالية.'}</p></div>

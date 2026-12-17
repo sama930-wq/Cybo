@@ -10,6 +10,7 @@ import Characters from './components/Characters.jsx'
 import Preview from './components/Preview.jsx'
 import Report from './components/Report.jsx'
 import { Team, CTA } from './components/Team.jsx'
+import { Builder, Ages, Privacy, Ideas } from './components/Extra.jsx'
 import RafiqGuide from './components/RafiqGuide.jsx'
 import IntroLoader from './components/IntroLoader.jsx'
 
@@ -118,8 +119,12 @@ export default function App() {
         <Idea lang={lang} />
         <Stages lang={lang} />
         <Characters lang={lang} />
+        <Builder lang={lang} />
+        <Ages lang={lang} />
         <Preview lang={lang} />
         <Report lang={lang} />
+        <Privacy lang={lang} />
+        <Ideas lang={lang} />
         <Team lang={lang} />
         <CTA lang={lang} />
       </main>

@@ -2095,3 +2095,26 @@ html[data-mode='light'] body .brand-txt span { color: #9b604d; }
 .hero-inner { margin-inline-start: 0; margin-inline-end: auto; }
 html[dir='ltr'] .hero-inner { margin-inline: auto 0; }
 @media (max-width: 760px) { .hero-char.amr { width: 300px; left: 50%; transform: translateX(-50%); } .hero { padding-bottom: 360px; } }
+
+/* ===== New sections ===== */
+.builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.builder-stage { height: 460px; display: grid; place-items: end center; border-radius: var(--r-xl); background: radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--hero) 34%, transparent), transparent 68%); }
+.builder-stage img { height: 92%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 22px var(--hero)); }
+.builder-name { font-size: clamp(34px, 5vw, 56px); font-weight: 900; color: #202039; line-height: 1.2; overflow-wrap: anywhere; }
+.builder-label { margin: 20px 0 8px; font-weight: 800; font-size: 13px; color: #626173; }
+.builder-input { width: 100%; max-width: 360px; min-height: 48px; padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(32,32,57,.22); background: rgba(255,255,255,.8); color: #202039; font: inherit; font-size: 16px; }
+.builder .tab { color: #4a4960; border-color: rgba(32,32,57,.2); }
+.builder .tab[aria-pressed='true'] { background: #202039; color: #fff; border-color: #202039; }
+.swatches { display: flex; gap: 12px; }
+.swatch { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(32,32,57,.25); }
+.swatch.is-on { box-shadow: 0 0 0 3px #202039; }
+.age-n { font-size: clamp(40px, 5vw, 56px); font-weight: 900; line-height: 1; direction: ltr; text-align: start; }
+.age-list { margin-top: 12px; padding-inline-start: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; }
+.ideas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.idea-ico { font-size: 30px; margin-bottom: 12px; }
+.ideas-grid .step { padding: 26px 22px; }
+.ideas-grid .step h3 { font-size: 18px; margin-block: 6px 8px; }
+.stages-track { gap: 22px; }
+@media (max-width: 1080px) { .ideas-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .builder-grid { grid-template-columns: 1fr; } .builder-stage { height: 340px; } .ideas-grid { grid-template-columns: 1fr; } }
+.nav-links a { padding-inline: 10px; }

@@ -89,6 +89,60 @@ export const stages = [
     reason: 'النوع ده اسمه ClickFix: الموقع بيستخدم فضولك أو استعجالك عشان إنت اللي تنفّذ الأمر، بدل ما يهجم عليك بنفسه.', reasonEn: 'This pattern is called ClickFix. A page uses curiosity or urgency to make you run the command yourself instead of attacking directly.',
     sign: 'طلب منك تفتح نافذة على جهازك أو تلصق كود عشان «تثبت إنك مش روبوت».', signEn: 'A page tells you to open a system window or paste code to “prove you are not a robot.”', rule: 'وقّف، فكّر، اسأل', ruleEn: 'Pause, Think, Ask',
   },
+  {
+    id: 'stage_06', order: '06', world: 'محطة الفلاشات', worldEn: 'Flash Station', trick: 'Unknown USB', trickAr: 'فلاشة لقيتها في الشارع', trickArEn: 'A flash drive you found', accent: '#FF9F4A', soft: 'rgba(255,159,74,.14)',
+    channel: 'فلاشة', channelEn: 'Flash drive', sender: 'فلاشة مكتوب عليها «امتحانات»', senderEn: 'A drive labeled “Exams”',
+    situation: 'لقيت فلاشة في ساحة المدرسة مكتوب عليها «امتحانات النص». فضولك بيقولك توصّلها بجهازك تشوف فيها إيه.',
+    situationEn: 'You find a flash drive in the schoolyard labeled “Midterm exams”. Curiosity says to plug it in and look.',
+    choices: [
+      { key: 'أ', text: 'أوصّلها بجهازي أشوف فيها إيه', correct: false, why: 'ملف واحد على فلاشة غريبة ممكن يشغّل برنامج ضار أول ما تفتحه.' },
+      { key: 'ب', text: 'أسلّمها لمدرّس أو مسؤول من غير ما أوصّلها', correct: true, why: 'فلاشة مجهولة ممكن تتعمل عشان تخدعك. التسليم للكبار أأمن حل.' },
+      { key: 'ج', text: 'أوصّلها بجهاز المدرسة بدل جهازي', correct: false, why: 'كده بتنقل الخطر لجهاز أكبر، ومعاه أجهزة ناس تانية.' },
+    ],
+    choicesEn: [
+      { text: 'Plug it into my computer to look', correct: false, why: 'One file on an unknown drive can start a harmful program when opened.' },
+      { text: 'Hand it to a teacher without plugging it in', correct: true, why: 'An unknown drive can be left on purpose to trick you. Passing it to adults is safest.' },
+      { text: 'Plug it into a school computer instead', correct: false, why: 'That moves the risk to a bigger machine that other people use.' },
+    ],
+    reason: 'الفضول هو الطُّعم. الفلاشة اللي مش بتاعتك ما تتوصلش بأي جهاز.', reasonEn: 'Curiosity is the bait. A drive that is not yours should not go into any device.',
+    sign: 'جهاز تخزين غريب باسم يشدّ فضولك.', signEn: 'An unknown storage device with a tempting label.', rule: 'وقّف، فكّر، اسأل', ruleEn: 'Pause, Think, Ask',
+  },
+  {
+    id: 'stage_07', order: '07', world: 'برج كلمات السر', worldEn: 'Password Tower', trick: 'Weak Password', trickAr: 'كلمة سر سهلة التخمين', trickArEn: 'A password that is easy to guess', accent: '#8E7BFF', soft: 'rgba(142,123,255,.14)',
+    channel: 'كلمة سر', channelEn: 'Password', sender: 'حساب لعبة جديد', senderEn: 'A new game account',
+    situation: 'بتعمل حساب جديد في لعبة، والصفحة بتطلب كلمة سر. إنت متعجّل عايز تدخل اللعب.',
+    situationEn: 'You are creating a new game account and the page asks for a password. You are in a hurry to start playing.',
+    choices: [
+      { key: 'أ', text: 'اسمي وسنة ميلادي', correct: false, why: 'الاسم والسنة بيتخمّنوا بسرعة، ومعلومات زي دي ناس كتير تعرفها.' },
+      { key: 'ب', text: 'جملة طويلة أنا بس فاكرها، فيها أرقام ورموز', correct: true, why: 'الطول بيصعّب التخمين، والجملة اللي ليك معنى بتتحفظ أسهل.' },
+      { key: 'ج', text: 'نفس كلمة سر إيميلي', correct: false, why: 'لو الموقع اتسرب، كل حساباتك اللي ليها نفس الكلمة هتتفتح.' },
+    ],
+    choicesEn: [
+      { text: 'My name and birth year', correct: false, why: 'Names and years are guessed quickly, and many people know them.' },
+      { text: 'A long phrase only I remember, with numbers and symbols', correct: true, why: 'Length makes guessing harder, and a phrase with meaning is easier to remember.' },
+      { text: 'The same password as my email', correct: false, why: 'If one site leaks it, every account sharing that password can be opened.' },
+    ],
+    reason: 'كلمة السر الجيدة طويلة ومش مكررة. ولا تشاركها مع حد غير ولي أمرك.', reasonEn: 'A good password is long and never reused. Share it only with a parent.',
+    sign: 'كلمة سر قصيرة أو متكررة أو مبنية على معلومات شخصية.', signEn: 'A short, reused, or personal-information password.', rule: 'وقّف، فكّر، اسأل', ruleEn: 'Pause, Think, Ask',
+  },
+  {
+    id: 'stage_08', order: '08', world: 'بوابة الإيميل', worldEn: 'Email Gate', trick: 'Phishing Email', trickAr: 'إيميل بيخوّفك على حسابك', trickArEn: 'An email that scares you about your account', accent: '#34E0A0', soft: 'rgba(52,224,160,.14)',
+    channel: 'إيميل', channelEn: 'Email', sender: '«فريق دعم اللعبة»', senderEn: '“Game support team”',
+    situation: 'إيميل: «حسابك هيتقفل خلال ساعة! اضغط هنا وأكّد بياناتك دلوقتي.»',
+    situationEn: 'An email says: “Your account will close in one hour! Click here and confirm your details now.”',
+    choices: [
+      { key: 'أ', text: 'أضغط على الرابط وأكتب بياناتي بسرعة', correct: false, why: 'الرابط ممكن يوديك لصفحة مزيفة بتسرق بيانات حسابك.' },
+      { key: 'ب', text: 'أفتح موقع اللعبة بنفسي من غير الرابط وأشوف', correct: true, why: 'لو فيه مشكلة حقيقية هتلاقيها جوه حسابك. والرابط ممكن يكون مزيف.' },
+      { key: 'ج', text: 'أرد على الإيميل وأسأل', correct: false, why: 'الرد بيأكّد للمحتال إن إيميلك شغال، وبيفتح باب لرسايل أكتر.' },
+    ],
+    choicesEn: [
+      { text: 'Click the link and type my details fast', correct: false, why: 'The link may open a fake page that steals your account details.' },
+      { text: 'Open the game site myself, without the link, and check', correct: true, why: 'A real problem would show inside your account. The link might be fake.' },
+      { text: 'Reply to the email and ask', correct: false, why: 'Replying tells a scammer that your address works, and invites more messages.' },
+    ],
+    reason: 'التخويف والاستعجال علامات الخدعة. افتح الموقع بنفسك واسأل ولي أمرك.', reasonEn: 'Fear and urgency are the tricks. Open the site yourself and ask a parent.',
+    sign: 'تهديد بغلق الحساب، ومهلة قصيرة، ورابط يطلب بيانات.', signEn: 'A threat to close your account, a short deadline, and a link asking for details.', rule: 'وقّف، فكّر، اسأل', ruleEn: 'Pause, Think, Ask',
+  },
 ]
 
 export const characters = [

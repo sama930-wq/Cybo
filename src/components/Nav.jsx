@@ -4,7 +4,7 @@ import { Wordmark } from './Logo.jsx'
 
 const links = [
   ['#idea', 'الفكرة', 'The idea'], ['#stages', 'المراحل', 'Levels'], ['#characters', 'الشخصيات', 'Characters'],
-  ['#report', 'للأهل', 'For parents'], ['#team', 'التيم', 'Team'],
+  ['#builder', 'بطلك', 'Your hero'], ['#report', 'للأهل', 'For parents'], ['#ideas', 'أفكار', 'Ideas'], ['#team', 'التيم', 'Team'],
 ]
 
 const EgyptFlag = () => (
