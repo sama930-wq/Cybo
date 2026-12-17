@@ -2118,3 +2118,11 @@ html[dir='ltr'] .hero-inner { margin-inline: auto 0; }
 @media (max-width: 1080px) { .ideas-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .builder-grid { grid-template-columns: 1fr; } .builder-stage { height: 340px; } .ideas-grid { grid-template-columns: 1fr; } }
 .nav-links a { padding-inline: 10px; }
+/* show full-body characters, feet included */
+.hero-char img { -webkit-mask-image: none; mask-image: none; }
+.hero-char.amr { bottom: 20px; }
+.char-stage { border-radius: var(--r-xl); aspect-ratio: auto; height: min(600px, 70vh); max-height: none; overflow: visible; padding-block: 8px; }
+.char-stage::before { display: none; }
+.char-img { width: auto; max-width: 92%; height: 100%; object-fit: contain; }
+@media (max-width: 899px) { .char-stage { height: 440px; aspect-ratio: auto; } .char-img { width: auto; height: 100%; } }
+@media (max-width: 760px) { .hero-char.amr { bottom: 12px; } .char-stage { max-height: none; } .char-img { width: auto; height: 100%; } }
