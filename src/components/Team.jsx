@@ -25,15 +25,15 @@ export function Team({ lang = 'ar' }) {
 export function CTA({ lang = 'ar' }) {
   const en = lang === 'en'
   return (
-    <section className="cta theme-dark" id="cta" data-theme="dark" aria-label={en ? 'Start the adventure' : 'ابدأوا المغامرة'}>
+    <section className="cta theme-dark" id="cta" data-theme="dark" aria-label={en ? 'Feedback' : 'رأيكم'}>
       <img className="cta-char r" src={amr} alt="" loading="lazy" />
       <img className="cta-char l" src={abla} alt="" loading="lazy" />
       <div className="wrap cta-inner">
-        <h2 className="h2 reveal">{en ? <>Ready for the <span className="grad">adventure?</span></> : <>جاهزين <span className="grad">للمغامرة؟</span></>}</h2>
-        <p className="lead reveal">{en ? 'Try the sample situations and spot the trick.' : 'جرّبوا المواقف التجريبية واكتشفوا الخدعة.'}</p>
-        <a className="btn btn-primary" href="#stages">{en ? 'Try a situation' : 'جرّبوا موقف'}</a>
+        <h2 className="h2 reveal">{en ? <>We want <span className="grad">your feedback</span></> : <>عايزين <span className="grad">رأيكم</span></>}</h2>
+        <p className="lead reveal">{en ? 'This site is a task presenting suggestions to the team. Tell us what to keep, change, or drop.' : 'الموقع ده تاسك بنعرض بيه اقتراحات للتيم. قولوا نبقي إيه ونغيّر إيه ونشيل إيه.'}</p>
+        <a className="btn btn-primary" href="#ideas">{en ? 'See the suggestions' : 'شوفوا الاقتراحات'}</a>
       </div>
-      <footer><div className="wrap foot-inner"><Wordmark lang={lang} /><span>{en ? 'NEXO · A learning project by Wasla Tech. All scenarios are fictional.' : 'نيكسو · مشروع تعليمي من Wasla Tech. كل المواقف خيالية.'}</span></div></footer>
+      <footer><div className="wrap foot-inner"><Wordmark lang={lang} /><span>{en ? 'NEXO · Web team task for Wasla Tech teams. All scenarios are fictional.' : 'نيكسو · تاسك فريق الويب لتيمات Wasla Tech. كل المواقف خيالية.'}</span></div></footer>
     </section>
   )
 }

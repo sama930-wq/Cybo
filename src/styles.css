@@ -2126,3 +2126,19 @@ html[dir='ltr'] .hero-inner { margin-inline: auto 0; }
 .char-img { width: auto; max-width: 92%; height: 100%; object-fit: contain; }
 @media (max-width: 899px) { .char-stage { height: 440px; aspect-ratio: auto; } .char-img { width: auto; height: 100%; } }
 @media (max-width: 760px) { .hero-char.amr { bottom: 12px; } .char-stage { max-height: none; } .char-img { width: auto; height: 100%; } }
+/* ===== 3D depth ===== */
+.tilt { transform-style: preserve-3d; display: grid; place-items: end center; width: 100%; height: 100%; position: relative; will-change: transform; }
+.tilt-inner { transform-style: preserve-3d; height: 100%; width: 100%; display: grid; place-items: end center; }
+.tilt::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 62%; height: 7%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); filter: blur(4px); z-index: -1; }
+.hero-char.amr img { transform-style: preserve-3d; will-change: transform; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); }
+.hero-char.amr { perspective: 800px; }
+.char-stage, .builder-stage { perspective: 900px; background-image: radial-gradient(ellipse 55% 9% at 50% 94%, rgba(52,224,255,.28), transparent 70%), radial-gradient(circle at 50% 45%, rgba(255,255,255,.08), transparent 62%); }
+.char-tilt { height: 100%; }
+.builder-stage { overflow: visible; }
+.builder-stage img, .char-img { filter: drop-shadow(0 20px 28px rgba(0,0,0,.45)); }
+.idea-teams { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.idea-teams span { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(245,194,75,.4); color: var(--gold-2); }
+html[data-mode='light'] .idea-teams span { color: #8a6410; border-color: rgba(138,100,16,.4); }
+.ideas-grid .step { transition: transform .35s, border-color .35s; }
+.ideas-grid .step:hover { transform: perspective(700px) rotateX(4deg) translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .ideas-grid .step:hover { transform: none; } }

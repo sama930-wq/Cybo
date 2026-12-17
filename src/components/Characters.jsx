@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Tilt from './Tilt.jsx'
 import { characters } from '../data/stages.js'
 import amr from '../assets/amr.webp'
 import abla from '../assets/abla.webp'
@@ -20,7 +21,7 @@ export default function Characters({ lang = 'ar' }) {
           <h2 className="h2 reveal">{en ? <>Meet your <span className="grad">companions</span></> : <>اتعرّفوا على <span className="grad">أصحاب الرحلة</span></>}</h2>
         </div></div>
         <div className="char-layout" style={{ '--accent': c.accent }}>
-          <div className="char-stage"><img className="char-img" src={art[c.id]} alt={name} /></div>
+          <div className="char-stage"><Tilt className="char-tilt"><img className="char-img" src={art[c.id]} alt={name} /></Tilt></div>
           <div id="char-panel" role="tabpanel" aria-live="polite">
             <span className="char-role">{en ? c.roleEn : c.role}</span>
             <h3 className="char-name">{name}</h3>
