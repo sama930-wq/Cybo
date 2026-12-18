@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import Tilt from './Tilt.jsx'
 import amr from '../assets/amr.webp'
 import abla from '../assets/abla.webp'
 
@@ -29,7 +28,7 @@ export function Builder({ lang = 'ar' }) {
         <Head en={en} tag="اصنع بطلك" tagEn="Build your hero" h={<>الطفل <span className="grad">بيصنع بطله</span></>} hEn={<>Kids <span className="grad">create their hero</span></>}
           lead="نموذج تجريبي لفكرة تخصيص البطل اللي في وصف المشروع. محتاجين رأي الديزاين في الاختيارات اللي تتوفر (شعر، لبس، ألوان). الاسم بيتحفظ على الجهاز بس." leadEn="A prototype of the hero-customization idea from the project brief. Design team: tell us which options to offer (hair, outfit, colors). The name stays on the device only." />
         <div className="builder-grid reveal" style={{ '--hero': color }}>
-          <div className="builder-stage"><Tilt className="char-tilt"><img src={who === 'amr' ? amr : abla} alt={who === 'amr' ? (en ? 'Antar' : 'عنتر') : (en ? 'Abla' : 'عبلة')} /></Tilt></div>
+          <div className="builder-stage"><img src={who === 'amr' ? amr : abla} alt={who === 'amr' ? (en ? 'Antar' : 'عنتر') : (en ? 'Abla' : 'عبلة')} /></div>
           <div className="builder-controls">
             <div className="builder-name" aria-live="polite">{shown}</div>
             <label className="builder-label" htmlFor="hero-name">{en ? 'Hero name' : 'اسم البطل'}</label>
@@ -84,7 +83,7 @@ export function Privacy({ lang = 'ar' }) {
   return (
     <section className="section team privacy theme-light" id="privacy" data-theme="light" aria-label={en ? 'Technical decisions' : 'قرارات تقنية'}>
       <div className="wrap">
-        <Head en={en} tag="قرارات تقنية" tagEn="Technical decisions" h={<>اللي هنلتزم بيه <span className="grad">كسوفت</span></>} hEn={<>What Software <span className="grad">commits to</span></>} lead="دي القرارات التقنية المقترحة من وصف المشروع، ومحتاجة موافقة ليدرز التيمات." leadEn="Technical decisions proposed from the project brief, pending approval from the team leads." />
+        <Head en={en} tag="قرارات تقنية" tagEn="Technical decisions" h={<>اللي هنلتزم بيه <span className="grad">كسوفت</span></>} hEn={<>What Software <span className="grad">commits to</span></>} lead="القرارات التقنية الأساسية للعبة حسب وصف المشروع." leadEn="The core technical decisions for the game, from the project brief." />
         <div className="problem-grid">
           {priv.map((i) => <article className="stat reveal" key={i.n} style={{ '--accent': i.c }}><div className="stat-num">{i.n}</div><h3>{en ? i.te : i.t}</h3><p>{en ? i.pe : i.p}</p></article>)}
         </div>
@@ -94,32 +93,3 @@ export function Privacy({ lang = 'ar' }) {
 }
 
 const T = { soft: ['السوفت', 'Software'], scen: ['السيناريوهات', 'Scenarios'], des: ['الديزاين', 'Design'], hard: ['الهارد', 'Hardware'] }
-const ideas = [
-  { i: '🧊', t: 'مجسم 3D للبطل', te: '3D hero model', p: 'مجسم 3D قابل للتدوير للبطل، وممكن يتطبع كمجسم من تيم الهارد.', pe: 'A rotatable 3D hero model that Hardware could also print as a figure.', tm: ['des', 'hard'] },
-  { i: '🎬', t: 'أنيميشن ردود الفعل', te: 'Reaction animations', p: 'حركة قصيرة للبطل ورفيق مع كل إجابة: فرحة، تفكير، تحذير.', pe: 'Short animations for the hero and Rafiq on each answer: joy, thinking, warning.', tm: ['des', 'soft'] },
-  { i: '🎙', t: 'أداء صوتي للشخصيات', te: 'Voice performance', p: 'تسجيل جمل عنتر وعبلة ورفيق وهاكو، وتتشغّل مع المواقف.', pe: 'Recorded lines for Antar, Abla, Rafiq and Hako that play with each scenario.', tm: ['scen', 'des'] },
-  { i: '🔘', t: 'أزرار أ/ب/ج فيزيائية', te: 'Physical A/B/C buttons', p: 'للعروض والمعارض، وتشتغل كلوحة مفاتيح عادية.', pe: 'For demos and exhibitions, working as an ordinary keyboard.', tm: ['hard', 'soft'] },
-  { i: '👨‍👩‍👧', t: 'العب مع عيلتك', te: 'Play with family', p: 'مواقف بيحلها الطفل مع ولي أمره عشان الحوار يكمّل برّه اللعبة.', pe: 'Situations solved with a parent so the conversation continues outside the game.', tm: ['scen'] },
-  { i: '🔎', t: 'اكتشف العلامة', te: 'Spot the clue', p: 'صورة رسالة والطفل يضغط على علامات الخطر فيها قبل ما يختار.', pe: 'An image of a message where the child taps the warning signs first.', tm: ['soft', 'des'] },
-  { i: '🏅', t: 'شارات لكل قاعدة', te: 'A badge per rule', p: 'شارة لكل مفهوم الطفل اتقنه، وتظهر في تقرير الأهل.', pe: 'A badge for each mastered concept, shown in the parent report.', tm: ['des', 'soft'] },
-  { i: '🏫', t: 'وضع الفصل', te: 'Classroom mode', p: 'المدرّس بيشوف تقدّم الفصل من غير بيانات شخصية للأطفال.', pe: 'Teachers see class progress with no personal data about children.', tm: ['soft'] },
-  { i: '⏱', t: 'مراجعة دقيقتين', te: 'Two-minute review', p: 'تمرين قصير بيرجّع المفاهيم اللي الطفل ضعيف فيها.', pe: 'A short drill that revisits concepts a child finds hard.', tm: ['soft', 'scen'] },
-  { i: '💡', t: 'تلميحات من رفيق', te: 'Hints from Rafiq', p: 'تلميح بيتفتح على مراحل من غير ما رفيق يختار بدل الطفل.', pe: 'Step-by-step hints that never choose for the child.', tm: ['scen', 'soft'] },
-  { i: '🔊', t: 'قراءة المواقف بصوت', te: 'Read aloud', p: 'للأصغر سنًا، مع خيارات لحجم الخط والألوان.', pe: 'For younger kids, with font size and color options.', tm: ['soft', 'des'] },
-  { i: '🌙', t: 'مواقف موسمية', te: 'Seasonal levels', p: 'مواقف بتتغير مع المواسم، زي جوايز العيد الوهمية.', pe: 'Scenarios that follow the season, like made-up holiday prizes.', tm: ['scen'] },
-]
-
-export function Ideas({ lang = 'ar' }) {
-  const en = lang === 'en'
-  return (
-    <section className="section idea ideas theme-dark" id="ideas" data-theme="dark" aria-label={en ? 'Suggestions for the team' : 'اقتراحات للتيم'}>
-      <div className="wrap">
-        <Head en={en} tag="اقتراحات للتيم" tagEn="Suggestions for the team" h={<>اقتراحات <span className="grad">للنقاش مع التيم</span></>} hEn={<>Suggestions <span className="grad">to discuss with the team</span></>}
-          lead="اقتراحات لتطوير اللعبة، ولسه مش معتمدة. تحت كل فكرة التيمات اللي ممكن تشتغل عليها، ومحتاجين رأي الكل قبل ما نبدأ." leadEn="Proposed ideas for the game, none approved yet. Each card lists the teams who could work on it. We need everyone’s input before starting." />
-        <div className="ideas-grid">
-          {ideas.map((x) => <article className="step reveal" key={x.t}><div className="idea-ico" aria-hidden="true">{x.i}</div><h3>{en ? x.te : x.t}</h3><p>{en ? x.pe : x.p}</p><div className="idea-teams">{x.tm.map((k) => <span key={k}>{T[k][en ? 1 : 0]}</span>)}</div></article>)}
-        </div>
-      </div>
-    </section>
-  )
-}

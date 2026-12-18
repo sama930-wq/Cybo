@@ -29,9 +29,9 @@ export function CTA({ lang = 'ar' }) {
       <img className="cta-char r" src={amr} alt="" loading="lazy" />
       <img className="cta-char l" src={abla} alt="" loading="lazy" />
       <div className="wrap cta-inner">
-        <h2 className="h2 reveal">{en ? <>We want <span className="grad">your feedback</span></> : <>عايزين <span className="grad">رأيكم</span></>}</h2>
-        <p className="lead reveal">{en ? 'This site is a task presenting suggestions to the team. Tell us what to keep, change, or drop.' : 'الموقع ده تاسك بنعرض بيه اقتراحات للتيم. قولوا نبقي إيه ونغيّر إيه ونشيل إيه.'}</p>
-        <a className="btn btn-primary" href="#ideas">{en ? 'See the suggestions' : 'شوفوا الاقتراحات'}</a>
+        <h2 className="h2 reveal">{en ? <>Thank <span className="grad">you</span></> : <>شكرًا <span className="grad">ليكم</span></>}</h2>
+        <p className="lead reveal">{en ? 'A presentation of the NEXO game for the Wasla Tech teams.' : 'عرض للعبة NEXO لتيمات Wasla Tech.'}</p>
+        <a className="btn btn-primary" href="#top">{en ? 'Back to top' : 'ارجعوا لأول الصفحة'}</a>
       </div>
       <footer><div className="wrap foot-inner"><Wordmark lang={lang} /><span>{en ? 'NEXO · Web team task for Wasla Tech teams. All scenarios are fictional.' : 'نيكسو · تاسك فريق الويب لتيمات Wasla Tech. كل المواقف خيالية.'}</span></div></footer>
     </section>
