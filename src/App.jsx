@@ -11,6 +11,7 @@ import Preview from './components/Preview.jsx'
 import Report from './components/Report.jsx'
 import { Team, CTA } from './components/Team.jsx'
 import { Builder, Ages, Privacy, Ideas } from './components/Extra.jsx'
+import { Sheets, Mockups } from './components/Gallery.jsx'
 import RafiqGuide from './components/RafiqGuide.jsx'
 import IntroLoader from './components/IntroLoader.jsx'
 
@@ -124,6 +125,8 @@ export default function App() {
         <Preview lang={lang} />
         <Report lang={lang} />
         <Privacy lang={lang} />
+        <Sheets lang={lang} />
+        <Mockups lang={lang} />
         <Ideas lang={lang} />
         <Team lang={lang} />
         <CTA lang={lang} />

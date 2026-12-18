@@ -16,6 +16,8 @@ const moodBySection = {
   ages: owlThinking,
   privacy: owlSurprised,
   ideas: owlHappy,
+  sheets: owlThinking,
+  mockups: owlHappy,
   report: owlSurprised,
   team: owlHappy,
   cta: owlFlight,

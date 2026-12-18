@@ -4,7 +4,7 @@ import { Wordmark } from './Logo.jsx'
 
 const links = [
   ['#idea', 'الفكرة', 'The idea'], ['#stages', 'المراحل', 'Levels'], ['#characters', 'الشخصيات', 'Characters'],
-  ['#builder', 'بطلك', 'Your hero'], ['#report', 'للأهل', 'For parents'], ['#ideas', 'أفكار', 'Ideas'], ['#team', 'التيم', 'Team'],
+  ['#builder', 'بطلك', 'Your hero'], ['#report', 'للتيم', 'For the team'], ['#sheets', 'الشيتات', 'Sheets'], ['#ideas', 'أفكار', 'Ideas'], ['#team', 'التيم', 'Team'],
 ]
 
 const EgyptFlag = () => (
@@ -45,10 +45,15 @@ export default function Nav({ lang = 'ar', onLanguageChange }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setMode(next); return }
     if (busy.current) return
     busy.current = true
-    gsap.timeline({ onComplete: () => { busy.current = false } })
-      .set(wipe.current, { autoAlpha: 1, scaleX: 0, transformOrigin: 'left center', background: next === 'light' ? '#f5efe5' : '#07061a' })
-      .to(wipe.current, { scaleX: 1, duration: 0.34, ease: 'power2.in', onComplete: () => setMode(next) })
-      .to(wipe.current, { autoAlpha: 0, duration: 0.36, ease: 'power1.out' }, '+=0.04')
+    const el = wipe.current
+    const line = el.querySelector('.wipe-line')
+    const st = { p: 0 }
+    const draw = () => { el.style.clipPath = `inset(0 0 0 ${st.p}%)`; line.style.left = `${st.p}%` }
+    gsap.set(el, { autoAlpha: 1, background: mode === 'light' ? '#f5efe5' : '#07061a' })
+    draw()
+    setMode(next)
+    gsap.timeline({ onComplete: () => { gsap.set(el, { autoAlpha: 0 }); busy.current = false } })
+      .to(st, { p: 100, duration: 0.7, ease: 'power2.inOut', onUpdate: draw })
   }
 
   const themeLabel = mode === 'dark' ? (en ? 'Switch to light theme' : 'حوّلوا للوضع الفاتح') : (en ? 'Switch to dark theme' : 'حوّلوا للوضع الداكن')
@@ -70,7 +75,7 @@ export default function Nav({ lang = 'ar', onLanguageChange }) {
         </div>
         {open && <nav className="mobile-nav">{links.map(([href, ar, english]) => <a key={href} href={href} onClick={() => setOpen(false)}>{en ? english : ar}</a>)}</nav>}
       </header>
-      <div className="theme-wipe" ref={wipe} aria-hidden="true" />
+      <div className="theme-wipe" ref={wipe} aria-hidden="true"><i className="wipe-line" /></div>
     </>
   )
 }
