@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react'
 import amr from '../assets/amr.webp'
 import abla from '../assets/abla.webp'
+import amrGold from '../assets/amr-gold.webp'
+import amrGreen from '../assets/amr-green.webp'
+import amrRose from '../assets/amr-rose.webp'
+import ablaGold from '../assets/abla-gold.webp'
+import ablaGreen from '../assets/abla-green.webp'
+import ablaRose from '../assets/abla-rose.webp'
+
+const art = {
+  amr: { '#34E0FF': amr, '#F5C24B': amrGold, '#4BE3A0': amrGreen, '#FF5F7E': amrRose },
+  abla: { '#34E0FF': abla, '#F5C24B': ablaGold, '#4BE3A0': ablaGreen, '#FF5F7E': ablaRose },
+}
 
 function Head({ en, tag, tagEn, h, hEn, lead, leadEn }) {
   return (
@@ -26,9 +37,9 @@ export function Builder({ lang = 'ar' }) {
     <section className="section problem builder theme-light" id="builder" data-theme="light" aria-label={en ? 'Build your hero' : 'اصنع بطلك'}>
       <div className="wrap">
         <Head en={en} tag="اصنع بطلك" tagEn="Build your hero" h={<>الطفل <span className="grad">بيصنع بطله</span></>} hEn={<>Kids <span className="grad">create their hero</span></>}
-          lead="نموذج تجريبي لفكرة تخصيص البطل اللي في وصف المشروع. محتاجين رأي الديزاين في الاختيارات اللي تتوفر (شعر، لبس، ألوان). الاسم بيتحفظ على الجهاز بس." leadEn="A prototype of the hero-customization idea from the project brief. Design team: tell us which options to offer (hair, outfit, colors). The name stays on the device only." />
+          lead="اقتراح لفكرة تخصيص البطل: الطفل يختار الشخصية ولون الدرع ويكتب اسمه. الاسم بيتحفظ على الجهاز بس." leadEn="A suggestion for the hero-customization idea: the child picks a character, a shield color, and types a name. The name is saved on the device only." />
         <div className="builder-grid reveal" style={{ '--hero': color }}>
-          <div className="builder-stage"><img src={who === 'amr' ? amr : abla} alt={who === 'amr' ? (en ? 'Antar' : 'عنتر') : (en ? 'Abla' : 'عبلة')} /></div>
+          <div className="builder-stage"><img src={art[who][color]} alt={who === 'amr' ? (en ? 'Antar' : 'عنتر') : (en ? 'Abla' : 'عبلة')} /></div>
           <div className="builder-controls">
             <div className="builder-name" aria-live="polite">{shown}</div>
             <label className="builder-label" htmlFor="hero-name">{en ? 'Hero name' : 'اسم البطل'}</label>

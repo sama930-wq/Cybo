@@ -2156,3 +2156,10 @@ html[data-mode='light'] .idea-teams span { color: #8a6410; border-color: rgba(13
 .gal-card:hover .gal-img img { transform: scale(1.05); }
 .gal-card h3 { font-size: 18px; margin-block: 4px 8px; }
 @media (max-width: 900px) { .gal-grid { grid-template-columns: 1fr; } }
+
+/* Hero: Antar and Abla share the exact same height */
+.hero-char.amr { width: auto; height: clamp(260px, 56vh, 520px); min-width: 0; align-items: flex-end; }
+.hero-char.amr img, .hero-char.amr img + img { height: 100%; width: auto; max-width: none; margin-left: 0; }
+.hero-char.amr img + img { margin-inline-start: -9%; }
+@media (max-width: 1080px) { .hero-char.amr { width: auto; min-width: 0; height: clamp(240px, 44vh, 420px); } }
+@media (max-width: 760px) { .hero-char.amr { width: auto; height: 300px; left: 50%; transform: translateX(-50%); } }
